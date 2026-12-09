@@ -19,5 +19,12 @@ resource "aws_apigatewayv2_authorizer" "apigatewayv2_authorizers" {
       issuer   = jwt_configuration.value.issuer
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      delete = timeouts.value.delete
+    }
+  }
 }
 

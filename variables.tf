@@ -16,6 +16,8 @@ Optional:
     - jwt_configuration (block):
         - audience (optional)
         - issuer (optional)
+    - timeouts (block):
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -33,6 +35,9 @@ EOT
       audience = optional(set(string))
       issuer   = optional(string)
     }))
+    timeouts = optional(object({
+      delete = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
@@ -40,7 +45,7 @@ EOT
         v.authorizer_payload_format_version == null || (contains(["1.0", "2.0"], v.authorizer_payload_format_version))
       )
     ])
-    error_message = "must be one of: 1.0, 2.0"
+    error_message = "must be one of: \"1.0\", \"2.0\""
   }
   validation {
     condition = alltrue([
